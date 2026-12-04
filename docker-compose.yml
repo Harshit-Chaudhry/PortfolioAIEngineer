@@ -1,0 +1,10 @@
+services:
+  site:
+    build: .
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes: [caddy_data:/data]
+    restart: unless-stopped
+volumes:
+  caddy_data:
