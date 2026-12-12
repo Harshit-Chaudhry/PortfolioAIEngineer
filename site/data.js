@@ -7,7 +7,7 @@ ai:{
   sum:'Runs fully offline on one machine with Docker Compose. Built for small warehouses under 5,000 sq ft that store boxes and pallets, with no internet needed at runtime.',
   status:'Infrastructure, tallying and validation, space management and truck loading are done. The computer vision phase is deferred.',
   layers:[['Clients',['Postman|32-request demo collection']],['Services',['Tallying|port 8001','Space management|port 8002','Truck loading|port 8003']],['Event bus',['Kafka and ZooKeeper|24 topics']],['Data',['PostgreSQL','TimescaleDB','Redis','MinIO']],['Monitoring',['Prometheus','Grafana','Kafka UI','PgAdmin']]],
-  stats:[['3','services built'],['14','database tables'],['24','Kafka topics'],['32','demo requests']],shots:['Postman run results','Grafana dashboard','Kafka UI with topics','Docker Compose services running']},
+  stats:[['3','services built'],['14','database tables'],['24','Kafka topics'],['32','demo requests']],shots:['Docker Compose services running','Kafka UI with topics','Event Ingestion Swagger UI','Decision Engine Swagger UI']},
  {slug:'healthbridge',name:'HealthBridge',desc:'A disease-awareness chatbot that answers from a trusted knowledge base using retrieval-augmented generation.',tags:['FastAPI','Streamlit','Qdrant','Gemini','Docker'],
   sum:'Answers questions from a knowledge base of 11 disease guides using retrieval-augmented generation. This is my B.Tech final project.',
   status:'Working locally in Docker. Cloud deployment is planned.',
