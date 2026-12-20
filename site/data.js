@@ -58,25 +58,22 @@ quant:{
  tag:'I research, test and build trading algorithms.',hint:'Hover over the chart',projects:'Quant projects',
  about:'On the trading side I build MetaTrader 5 Expert Advisors and indicators in MQL5, and backtest every idea before I trust it.',
  projects_list:[
- {slug:'mean-reversion',name:'Mean Reversion EA',desc:'A tick-based MetaTrader 5 Expert Advisor that trades price stretching away from its mean, with a companion indicator.',tags:['MQL5','Mean reversion','ATR','Risk management'],
-  sum:'A single-instrument EA that holds one position at a time. Entry is a cross of the moving average plus or minus a Z standard-deviation band, the stop is ATR-based and the take-profit is the mean itself.',
-  status:'In active development. An earlier version used a pluggable regime filter (ADX, Hurst, Bollinger width), designed to be swapped for an ONNX classifier later.',
-  layers:[['Orchestration',['MeanReversionEA.mq5|OnTick']],['Signal',['Indicators|MA, Z-score, ATR','Band cross entry']],['Execution',['Risk manager','Trade manager']],['Records',['Trade logger','Companion indicator']]],
-  stats:[['1','position at a time'],['ATR','based stop'],['MA','take-profit at the mean']],shots:['Strategy tester report','Indicator on a chart','Equity curve']},
+ {slug:'alphaswing',name:'Defquant AlphaSwing Engine',desc:'A Python pipeline that screens NSE momentum stocks with a percentile scoring model, simulates a daily portfolio and backtests the picks.',tags:['Python','Scoring model','NSE','Backtesting'],
+  sum:'Ranks stocks from MarketSmith-style market-mover data by taking the percentile of four factors: EPS strength, price strength, buyer demand and industry-group rank. The group rank is inverted because a lower rank is better, and the final score is the mean of the four percentiles. The top six picks then share a fixed ₹5,000 daily budget equally.',
+  status:'Working end to end: scraping, scoring, portfolio simulation, optional Telegram alerts and two backtest modes. It is for research and education and places no real trades.',
+  layers:[['Data',['MarketSmith market movers|upOnPriceList','Raw JSON and CSV']],['Scoring model',['EPS strength|percentile','Price strength|percentile','Buyer demand|percentile','Industry-group rank|inverted percentile','Final score|mean of the four']],['Portfolio',['Equal-budget simulator|₹5,000 across the top 6','Telegram alerts|optional']],['Backtesting',['Horizon returns|1D to 6M and till today','Rule-based exits|stop-loss, trailing stop, max hold']]],
+  stats:[['4','scoring factors'],['6','daily picks'],['7','return horizons'],['2','backtest modes']],shots:['Cumulative P&L','Returns heatmap','Hit rate by date','Strategy comparison']},
+
  {slug:'zone-recovery',name:'Zone Recovery EA',desc:'An EURUSD breakout EA that manages losing trades with a hedged recovery zone, plus manual and candle-pattern variants.',tags:['MQL5','EURUSD','Breakout','Recovery'],
   sum:'Marks the high and low of the 13:00 UTC candle on M30. A break of the high opens a buy, a break of the low opens a sell, and a zone recovery sequence then manages the trade toward an RR-based target.',
   status:'Backtesting and refining. Filters tested so far include ADX and no trading on Fridays. Variants include a manual-zone version and a three-candle pattern version.',
   layers:[['Reference',['13:00 UTC candle|high and low']],['Entry',['Break of high: buy','Break of low: sell']],['Recovery',['Zone recovery|hedged sequence']],['Filters',['ADX level','No Fridays','Zone size']],['Records',['Daily log|zone, ADX, date']]],
-  stats:[['M30','EURUSD timeframe'],['1','sequence per day'],['3','EA variants']],shots:['Strategy tester report','Recovery sequence on a chart','Daily log sample']},
+  stats:[['M30','EURUSD timeframe'],['1','sequence per day'],['3','EA variants']],shots:['Strategy tester report','Recovery sequence on a chart','Deals Sample']},
  {slug:'session-tools',name:'Session indicators',desc:'MT5 indicators that map trading sessions and liquidity levels directly on the chart.',tags:['MQL5','Sessions','Liquidity'],
   sum:'Session boxes for Sydney, Tokyo, London and New York with a live panel, liquidity lines for the previous two days and each session’s high and low, and short markers at each session start.',
   status:'Working on live charts and used for backtesting levels across history.',
   layers:[['Input',['Session hours|UTC']],['Logic',['Session ranges|Sydney, Tokyo, London, NY','Day high and low|previous two days']],['Display',['SessionBoxes|boxes and panel','LiquidityLevels|line segments','SessionStartMarkers']]],
   stats:[['3','indicators'],['4','sessions tracked']],shots:['Session boxes on a chart','Liquidity levels on a chart','Session start markers']},
- {slug:'news-backtest',name:'News backtest workflow',desc:'A Colab workflow that checks MT5 backtest results against high-impact economic news.',tags:['Python','Colab','Backtesting'],
-  sum:'Compares MT5 backtesting data with Forex Factory high-impact news events to see how trades behave around releases. Shared as a GitHub repository.',
-  status:'Repository being structured for sharing.',
-  layers:[['Data',['MT5 backtest report','Forex Factory news']],['Analysis',['Colab notebook|Python']],['Output',['GitHub repository']]],
-  stats:[['2','data sources']],shots:['Notebook output','Trades around news chart']}
+ 
  ]}
 };
